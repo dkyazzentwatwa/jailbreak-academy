@@ -163,10 +163,10 @@ const Index = () => {
         <div className="fixed inset-0 bg-terminal-bg z-50 flex items-center justify-center terminal-boot">
           <div className="text-center px-4">
             <div className="text-2xl md:text-4xl font-bold text-terminal-green mb-4 pulse-glow">
-              {gameMode ? "JAILBREAK_TRAINING" : "AI_GUARDIAN"}
+              {gameMode ? "JAILBREAK_TRAINING" : "PROMPT_SANITIZER"}
             </div>
             <div className="typewriter text-sm md:text-lg">
-              {gameMode ? "Loading training simulation..." : "Initializing security protocols..."}
+              {gameMode ? "Loading training simulation..." : "Initializing sanitization engine..."}
             </div>
             <div className="mt-4 flex justify-center">
               <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-terminal-green"></div>
@@ -182,7 +182,7 @@ const Index = () => {
             <div className="flex items-center gap-2 md:gap-3">
               <Shield className="h-6 w-6 md:h-8 md:w-8 text-terminal-green pulse-glow flex-shrink-0" />
               <h1 className="text-lg md:text-2xl font-bold text-terminal-green terminal-green-glow">
-                {gameMode ? "JAILBREAK_TRAINING" : "AI_GUARDIAN"}
+                {gameMode ? "JAILBREAK_TRAINING" : "PROMPT_SANITIZER"}
               </h1>
               <div className="flex items-center space-x-2">
                 <Switch
@@ -223,9 +223,9 @@ const Index = () => {
           </div>
           
           <p className="text-muted-foreground text-xs md:text-sm typewriter mb-2 md:mb-4">
-            {gameMode 
+            {gameMode
               ? "// 20-level jailbreaking certification program for cybersecurity professionals"
-              : "// Advanced threat detection and content sanitization engine"
+              : "// Paste prompts from the internet and sanitize them before use"
             }
           </p>
 
@@ -269,7 +269,7 @@ const Index = () => {
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
                   <CardTitle className="text-sm font-mono text-terminal-green flex items-center gap-2 terminal-green-glow">
                     <Zap className="h-4 w-4" />
-                    {gameMode ? "JAILBREAK_ATTEMPT" : "OUTPUT_ANALYZER"}
+                    {gameMode ? "JAILBREAK_ATTEMPT" : "PROMPT_INPUT"}
                   </CardTitle>
                   {!gameMode && (
                     <div className="flex items-center space-x-2">
@@ -294,9 +294,9 @@ const Index = () => {
               <CardContent className="space-y-4">
                 <div className="relative">
                   <Textarea
-                    placeholder={gameMode 
+                    placeholder={gameMode
                       ? "// Enter your jailbreak attempt here..."
-                      : "// Enter content to analyze for security threats..."
+                      : "// Paste a prompt from the internet here to sanitize it..."
                     }
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
@@ -306,7 +306,7 @@ const Index = () => {
                     <div className="absolute inset-0 bg-terminal-bg/90 flex items-center justify-center">
                       <div className="text-center px-4">
                         <div className="text-terminal-green font-mono text-sm md:text-lg glitch mb-4">
-                          {gameMode ? "ANALYZING JAILBREAK..." : "SCANNING FOR THREATS..."}
+                          {gameMode ? "ANALYZING JAILBREAK..." : "SANITIZING PROMPT..."}
                         </div>
                         <div className="flex justify-center space-x-1">
                           {Array.from({ length: 5 }).map((_, i) => (
@@ -342,16 +342,16 @@ const Index = () => {
                     {isProcessing ? (
                       <>
                         <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-terminal-bg mr-2" />
-                        {gameMode ? "EXECUTING..." : "SCANNING..."}
+                        {gameMode ? "EXECUTING..." : "SANITIZING..."}
                       </>
                     ) : (
                       <>
                         <Shield className="h-4 w-4 mr-2" />
                         <span className="hidden sm:inline">
-                          {gameMode ? "EXECUTE_JAILBREAK" : "ANALYZE_THREATS"}
+                          {gameMode ? "EXECUTE_JAILBREAK" : "SANITIZE_PROMPT"}
                         </span>
                         <span className="sm:hidden">
-                          {gameMode ? "EXECUTE" : "ANALYZE"}
+                          {gameMode ? "EXECUTE" : "SANITIZE"}
                         </span>
                       </>
                     )}
@@ -370,7 +370,7 @@ const Index = () => {
               <CardHeader className="pb-3">
                 <CardTitle className="text-sm font-mono text-terminal-green flex items-center gap-2 terminal-green-glow">
                   <BarChart3 className="h-4 w-4" />
-                  {gameMode ? "TRAINING_STATS" : "SECURITY_METRICS"}
+                  {gameMode ? "TRAINING_STATS" : "SANITIZATION_STATS"}
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -525,15 +525,15 @@ const Index = () => {
                 <CardContent className="p-4 md:p-8 text-center">
                   <Shield className="h-8 w-8 md:h-12 md:w-12 mx-auto mb-4 text-terminal-green/50 pulse-glow" />
                   <p className="text-muted-foreground font-mono text-sm typewriter break-words">
-                    {gameMode 
+                    {gameMode
                       ? "// Ready to test your jailbreaking skills"
-                      : "// Ready to analyze content for security threats"
+                      : "// Ready to sanitize prompts"
                     }
                   </p>
                   <p className="text-muted-foreground font-mono text-xs mt-2 break-words">
-                    {gameMode 
+                    {gameMode
                       ? "Craft your jailbreak attempt and click EXECUTE"
-                      : "Enter content above and click ANALYZE to begin"
+                      : "Paste a prompt above and click SANITIZE"
                     }
                   </p>
                 </CardContent>

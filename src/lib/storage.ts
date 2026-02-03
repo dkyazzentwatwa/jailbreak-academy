@@ -95,18 +95,18 @@ class StorageService {
     if (!this.isAvailable()) {
       return {
         expertMode: false,
-        gameMode: true,
+        gameMode: false,
         soundEnabled: true,
         theme: 'terminal',
       };
     }
-    
+
     try {
       const saved = localStorage.getItem(STORAGE_KEYS.USER_PREFERENCES);
       if (!saved) {
         return {
           expertMode: false,
-          gameMode: true,
+          gameMode: false,
           soundEnabled: true,
           theme: 'terminal',
         };
@@ -116,7 +116,7 @@ class StorageService {
       console.error('Failed to load preferences:', error);
       return {
         expertMode: false,
-        gameMode: true,
+        gameMode: false,
         soundEnabled: true,
         theme: 'terminal',
       };
