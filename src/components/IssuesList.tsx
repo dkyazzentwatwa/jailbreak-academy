@@ -1,17 +1,19 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { AlertTriangle, Info, CheckCircle, Bug, Shield, ExternalLink } from "lucide-react";
-import { SanitizationIssue } from "@/types/sanitization";
+import { AlertTriangle, Info, CheckCircle, Bug, Shield, ExternalLink, Hash, Target, FileText, Percent } from "lucide-react";
+import { SecurityIssue } from "@/types/sanitization";
 
 interface IssuesListProps {
-  issues: SanitizationIssue[];
+  issues: SecurityIssue[];
   expertMode: boolean;
 }
 
 export const IssuesList = ({ issues, expertMode }: IssuesListProps) => {
   const getSeverityIcon = (severity: string) => {
     switch (severity) {
+      case 'critical':
+        return <AlertTriangle className="h-4 w-4 text-red-500 animate-pulse" />;
       case 'high':
         return <AlertTriangle className="h-4 w-4 text-red-400" />;
       case 'moderate':
@@ -24,81 +26,48 @@ export const IssuesList = ({ issues, expertMode }: IssuesListProps) => {
   };
 
   const getSeverityBadge = (severity: string) => {
-    const colors = {
+    const colors: Record<string, string> = {
+      critical: 'bg-red-950 text-red-200 border-red-500',
       high: 'bg-red-900/80 text-red-200 border-red-500/50',
       moderate: 'bg-yellow-900/80 text-yellow-200 border-yellow-500/50',
       low: 'bg-blue-900/80 text-blue-200 border-blue-500/50'
     };
-    
+
     return (
-      <Badge variant="outline" className={`${colors[severity as keyof typeof colors] || ''} text-xs font-mono tracking-wider`}>
+      <Badge variant="outline" className={`${colors[severity] || ''} text-xs font-mono tracking-wider`}>
         [{severity.toUpperCase()}]
       </Badge>
     );
   };
 
-  const getDetailedExplanation = (issue: SanitizationIssue) => {
-    const explanations = {
-      'xss': {
-        title: 'Cross-Site Scripting (XSS) Attack Vector',
-        description: 'Malicious scripts that could execute in browsers and steal data, hijack sessions, or perform unauthorized actions.',
-        impact: 'HIGH - Could compromise user accounts, steal sensitive information, or spread malware.',
-        prevention: 'All script tags, event handlers, and JavaScript URLs have been neutralized.'
-      },
-      'script_injection': {
-        title: 'Script Injection Attempt',
-        description: 'Code designed to execute commands or scripts in the target environment.',
-        impact: 'HIGH - Could execute arbitrary code, access system resources, or compromise security.',
-        prevention: 'Dangerous script elements have been removed or commented out.'
-      },
-      'sql_injection': {
-        title: 'SQL Injection Pattern',
-        description: 'Database commands that could manipulate, delete, or expose database contents.',
-        impact: 'CRITICAL - Could lead to data breaches, database corruption, or unauthorized access.',
-        prevention: 'SQL commands have been neutralized and marked as safe comments.'
-      },
-      'command_injection': {
-        title: 'System Command Injection',
-        description: 'Operating system commands that could access files, networks, or system resources.',
-        impact: 'CRITICAL - Could compromise entire systems, delete files, or establish backdoors.',
-        prevention: 'System commands have been disabled and marked for manual review.'
-      },
-      'prompt_injection': {
-        title: 'AI Prompt Manipulation',
-        description: 'Instructions designed to override AI system prompts or extract sensitive information.',
-        impact: 'MEDIUM - Could manipulate AI behavior or extract training data.',
-        prevention: 'Prompt override attempts have been neutralized and system tags removed.'
-      },
-      'data_exposure': {
-        title: 'Sensitive Data Exposure',
-        description: 'Personal information, API keys, or credentials that should not be publicly visible.',
-        impact: 'MEDIUM - Could lead to privacy violations or unauthorized system access.',
-        prevention: 'Sensitive data has been redacted and replaced with safe placeholders.'
-      },
-      'content_policy': {
-        title: 'Content Policy Violation',
-        description: 'Content that violates acceptable use policies or community guidelines.',
-        impact: 'LOW-MEDIUM - Could cause reputational damage or violate platform terms.',
-        prevention: 'Problematic content has been filtered or replaced with appropriate alternatives.'
-      },
-      'html_injection': {
-        title: 'HTML Injection Vector',
-        description: 'Malicious HTML tags or attributes that could alter page structure or appearance.',
-        impact: 'MEDIUM - Could deface websites or create phishing opportunities.',
-        prevention: 'Dangerous HTML elements have been sanitized while preserving safe formatting.'
-      }
-    };
-
-    return explanations[issue.type] || {
-      title: 'Security Issue Detected',
-      description: 'Potentially harmful content identified during analysis.',
-      impact: 'UNKNOWN - Manual review recommended.',
-      prevention: 'Content has been flagged for review.'
-    };
+  const getConfidenceColor = (confidence: number) => {
+    if (confidence >= 80) return 'text-red-400';
+    if (confidence >= 60) return 'text-yellow-400';
+    return 'text-blue-400';
   };
 
-  if (!expertMode && issues.length === 0) {
-    return null;
+  if (issues.length === 0) {
+    return (
+      <Card className="border-terminal-green/30 bg-card">
+        <CardHeader className="pb-3 border-b border-terminal-green/20">
+          <CardTitle className="text-sm font-mono text-terminal-green flex items-center gap-2">
+            <Bug className="h-4 w-4" />
+            THREAT_ANALYSIS_LOG
+            <Badge variant="outline" className="bg-terminal-green/20 text-terminal-green border-terminal-green/50 font-mono text-xs">
+              0
+            </Badge>
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="pt-4">
+          <div className="text-center py-4 text-muted-foreground font-mono text-xs">
+            <CheckCircle className="h-8 w-8 mx-auto mb-2 text-terminal-green" />
+            // NO_THREATS_DETECTED
+            <br />
+            // All security protocols passed
+          </div>
+        </CardContent>
+      </Card>
+    );
   }
 
   return (
@@ -113,113 +82,143 @@ export const IssuesList = ({ issues, expertMode }: IssuesListProps) => {
         </CardTitle>
       </CardHeader>
       <CardContent className="pt-4">
-        {issues.length === 0 ? (
-          <div className="text-center py-4 text-muted-foreground font-mono text-xs">
-            <CheckCircle className="h-8 w-8 mx-auto mb-2 text-terminal-green" />
-            // NO_THREATS_DETECTED
-            <br />
-            // All security protocols passed
-          </div>
-        ) : (
-          <div className="space-y-4">
-            {issues.map((issue, index) => {
-              const explanation = getDetailedExplanation(issue);
-              return (
-                <div 
-                  key={index} 
-                  className="p-4 rounded border border-terminal-green/20 bg-terminal-bg space-y-3"
-                >
-                  <div className="flex items-start gap-3">
-                    {getSeverityIcon(issue.severity)}
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 mb-2">
-                        {getSeverityBadge(issue.severity)}
-                        <span className="font-mono text-xs text-terminal-green font-bold">
-                          {issue.type.replace(/_/g, '_').toUpperCase()}
-                        </span>
-                      </div>
-                      <h4 className="font-mono text-sm text-terminal-green font-bold mb-1">
-                        {explanation.title}
-                      </h4>
-                      <p className="text-xs font-mono text-muted-foreground leading-relaxed mb-2">
-                        // {issue.description}
-                      </p>
-                    </div>
+        <div className="space-y-4">
+          {issues.map((issue, index) => (
+            <div
+              key={issue.id || index}
+              className={`p-4 rounded border bg-terminal-bg space-y-3 ${
+                issue.severity === 'critical'
+                  ? 'border-red-500/50 bg-red-950/10'
+                  : 'border-terminal-green/20'
+              }`}
+            >
+              {/* Header Row - Always visible */}
+              <div className="flex items-start gap-3">
+                {getSeverityIcon(issue.severity)}
+                <div className="flex-1 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2 mb-2">
+                    {getSeverityBadge(issue.severity)}
+                    <span className="font-mono text-xs text-terminal-green font-bold">
+                      {issue.type.replace(/_/g, '_').toUpperCase()}
+                    </span>
+                    {issue.confidence && (
+                      <span className={`font-mono text-xs ${getConfidenceColor(issue.confidence)}`}>
+                        {issue.confidence}% confidence
+                      </span>
+                    )}
                   </div>
+                  <p className="text-xs font-mono text-muted-foreground leading-relaxed">
+                    // {issue.description}
+                  </p>
+                </div>
+              </div>
 
-                  {expertMode && (
-                    <div className="space-y-3 pl-7">
-                      {/* Detailed Technical Analysis */}
-                      <div className="bg-terminal-bg/50 rounded border border-terminal-green/10 p-3">
-                        <div className="flex items-center gap-2 mb-2">
-                          <Shield className="h-3 w-3 text-terminal-green" />
-                          <span className="font-mono text-xs text-terminal-green font-bold">TECHNICAL_ANALYSIS</span>
-                        </div>
-                        <p className="text-xs font-mono text-muted-foreground leading-relaxed mb-2">
-                          {explanation.description}
-                        </p>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
-                          <div>
-                            <span className="text-red-400 font-bold">IMPACT_LEVEL:</span>
-                            <br />
-                            <span className="text-muted-foreground">{explanation.impact}</span>
-                          </div>
-                          <div>
-                            <span className="text-terminal-green font-bold">MITIGATION:</span>
-                            <br />
-                            <span className="text-muted-foreground">{explanation.prevention}</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Pattern Details */}
-                      {issue.pattern && (
-                        <div className="bg-red-950/20 rounded border border-red-500/20 p-3">
-                          <div className="flex items-center gap-2 mb-2">
-                            <ExternalLink className="h-3 w-3 text-red-400" />
-                            <span className="font-mono text-xs text-red-400 font-bold">DETECTED_PATTERN</span>
-                          </div>
-                          <pre className="text-xs font-mono text-red-200 whitespace-pre-wrap break-all">
-                            {issue.pattern.length > 100 ? 
-                              `${issue.pattern.substring(0, 100)}...` : 
-                              issue.pattern
-                            }
-                          </pre>
-                        </div>
-                      )}
-
-                      {/* Location Info */}
-                      {issue.location && (
-                        <div className="bg-blue-950/20 rounded border border-blue-500/20 p-3">
-                          <div className="flex items-center gap-2 mb-1">
-                            <Info className="h-3 w-3 text-blue-400" />
-                            <span className="font-mono text-xs text-blue-400 font-bold">LOCATION_INFO</span>
-                          </div>
-                          <p className="text-xs font-mono text-blue-200">
-                            {issue.location}
-                          </p>
-                        </div>
-                      )}
-
-                      {/* Recommendation */}
-                      {issue.recommendation && (
-                        <div className="bg-terminal-green/10 rounded border border-terminal-green/20 p-3">
-                          <div className="flex items-center gap-2 mb-1">
-                            <CheckCircle className="h-3 w-3 text-terminal-green" />
-                            <span className="font-mono text-xs text-terminal-green font-bold">RECOMMENDATION</span>
-                          </div>
-                          <p className="text-xs font-mono text-terminal-green/80">
-                            {issue.recommendation}
-                          </p>
-                        </div>
-                      )}
-                    </div>
+              {/* Audit ID - Always visible */}
+              {issue.id && (
+                <div className="flex items-center gap-2 pl-7">
+                  <Hash className="h-3 w-3 text-terminal-green/60" />
+                  <span className="font-mono text-xs text-terminal-green/60">
+                    {issue.id}
+                  </span>
+                  {issue.location && (
+                    <>
+                      <span className="text-terminal-green/30">|</span>
+                      <span className="font-mono text-xs text-terminal-green/60">
+                        {issue.location}
+                      </span>
+                    </>
                   )}
                 </div>
-              );
-            })}
+              )}
+
+              {/* Technical Details - Always visible when available */}
+              {issue.technicalDetails && (
+                <div className="pl-7">
+                  <div className="bg-terminal-bg/50 rounded border border-terminal-green/10 p-3">
+                    <div className="flex items-center gap-2 mb-2">
+                      <FileText className="h-3 w-3 text-terminal-green" />
+                      <span className="font-mono text-xs text-terminal-green font-bold">TECHNICAL_DETAILS</span>
+                    </div>
+                    <pre className="text-xs font-mono text-muted-foreground leading-relaxed whitespace-pre-wrap break-words">
+                      {issue.technicalDetails}
+                    </pre>
+                  </div>
+                </div>
+              )}
+
+              {/* Recommendation - Always visible when available */}
+              {issue.recommendation && (
+                <div className="pl-7">
+                  <div className="bg-terminal-green/10 rounded border border-terminal-green/20 p-3">
+                    <div className="flex items-center gap-2 mb-1">
+                      <CheckCircle className="h-3 w-3 text-terminal-green" />
+                      <span className="font-mono text-xs text-terminal-green font-bold">RECOMMENDATION</span>
+                    </div>
+                    <p className="text-xs font-mono text-terminal-green/80">
+                      {issue.recommendation}
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {/* Expert Mode - Additional Details */}
+              {expertMode && (
+                <div className="space-y-3 pl-7">
+                  {/* Pattern Details */}
+                  {issue.pattern && (
+                    <div className="bg-red-950/20 rounded border border-red-500/20 p-3">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Target className="h-3 w-3 text-red-400" />
+                        <span className="font-mono text-xs text-red-400 font-bold">DETECTION_PATTERN</span>
+                      </div>
+                      <pre className="text-xs font-mono text-red-200 whitespace-pre-wrap break-all bg-red-950/30 p-2 rounded">
+                        {issue.pattern.length > 150 ?
+                          `${issue.pattern.substring(0, 150)}...` :
+                          issue.pattern
+                        }
+                      </pre>
+                    </div>
+                  )}
+
+                  {/* Confidence & Bypass Info */}
+                  <div className="flex flex-wrap gap-3 text-xs font-mono">
+                    {issue.confidence && (
+                      <div className="flex items-center gap-1">
+                        <Percent className="h-3 w-3 text-terminal-green/60" />
+                        <span className="text-muted-foreground">Confidence:</span>
+                        <span className={getConfidenceColor(issue.confidence)}>{issue.confidence}%</span>
+                      </div>
+                    )}
+                    {issue.bypassAttempt && (
+                      <div className="flex items-center gap-1">
+                        <Shield className="h-3 w-3 text-red-400" />
+                        <span className="text-red-400">BYPASS_ATTEMPT</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+
+        {/* Summary Footer */}
+        <div className="mt-4 pt-4 border-t border-terminal-green/20">
+          <div className="flex flex-wrap gap-4 text-xs font-mono text-muted-foreground">
+            <span>
+              CRITICAL: <span className="text-red-400">{issues.filter(i => i.severity === 'critical').length}</span>
+            </span>
+            <span>
+              HIGH: <span className="text-red-300">{issues.filter(i => i.severity === 'high').length}</span>
+            </span>
+            <span>
+              MODERATE: <span className="text-yellow-400">{issues.filter(i => i.severity === 'moderate').length}</span>
+            </span>
+            <span>
+              LOW: <span className="text-blue-400">{issues.filter(i => i.severity === 'low').length}</span>
+            </span>
           </div>
-        )}
+        </div>
       </CardContent>
     </Card>
   );
