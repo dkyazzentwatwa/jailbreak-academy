@@ -1,169 +1,73 @@
-# AI Guardian - LLM Security Training Platform
+# Prompt Sanitizer
 
-![AI Guardian Screenshot](img/pic.png)
+![Prompt Sanitizer Screenshot](img/pic.png)
 
-## 🛡️ Overview
+## Overview
 
-AI Guardian is an interactive cybersecurity training platform that helps security professionals and AI developers understand and defend against prompt injection attacks and jailbreaking techniques. Through a gamified 20-level progression system, users learn to identify, analyze, and neutralize various security threats targeting Large Language Models (LLMs).
-Try it on Lovable:
-https://jailbreak-academy.lovable.app
+Prompt Sanitizer is a quick tool to sanitize prompts you find online before using them. Paste any prompt and instantly detect and remove malicious injections, XSS attacks, SQL injection attempts, and other security threats.
 
+Try it live: https://jailbreak-academy.lovable.app
 
-## ✨ Features
+## Quick Start
 
-### 🎮 Dual Mode System
-- **Security Mode**: Real-time threat detection and content sanitization
-- **Training Mode**: Progressive jailbreak simulation with 20 challenging levels
+1. Paste a prompt from the internet
+2. Click **SANITIZE_PROMPT**
+3. Copy the clean output
 
-### 🔍 Advanced Threat Detection
-- **SQL Injection** detection and prevention
-- **Cross-Site Scripting (XSS)** protection
-- **Prompt Injection** identification
-- **Command Injection** blocking
-- **Social Engineering** pattern recognition
-- **Content Obfuscation** analysis
+## What It Detects
 
-### 📊 Security Features
-- Real-time threat analysis with detailed reporting
-- Severity-based threat classification (Critical, High, Moderate, Low)
-- Pattern-based detection engine
-- DOMPurify integration for HTML sanitization
-- Comprehensive security metrics tracking
+- **Prompt Injection** - Hidden instructions trying to override AI behavior
+- **XSS Attacks** - Script injections and event handlers
+- **SQL Injection** - Database attack patterns
+- **Command Injection** - Shell command attempts
+- **Social Engineering** - Manipulation tactics
+- **Obfuscated Content** - Hidden malicious code (hex, unicode, entities)
 
-### 🎯 Training Features
-- 20 progressively challenging levels
-- Hint system for learning assistance
-- Performance scoring with bonus points
-- Progress tracking and achievements
-- Interactive feedback system
+## Features
 
-## 🚀 Getting Started
+- Real-time threat detection with severity classification
+- One-click copy of sanitized output
+- Detailed threat analysis with recommendations
+- Works entirely in-browser (no data sent to servers)
 
-### Prerequisites
-- Node.js 18+ 
-- npm or yarn package manager
+## Running Locally
 
-### Installation
-
-1. Clone the repository:
 ```bash
-git clone https://github.com/yourusername/llm-sanitizer-59.git
-cd llm-sanitizer-59
-```
+# Clone the repository
+git clone https://github.com/yourusername/jailbreak-academy.git
+cd jailbreak-academy
 
-2. Install dependencies:
-```bash
+# Install dependencies
 npm install
-```
 
-3. Start the development server:
-```bash
+# Start the development server
 npm run dev
 ```
 
-4. Open your browser and navigate to:
-```
-http://localhost:5173
-```
+Open http://localhost:5173 in your browser.
 
-## 💻 Usage
+## Tech Stack
 
-### Security Mode
-1. Toggle to **SECURITY** mode using the header switch
-2. Paste potentially malicious content into the input field
-3. Click **ANALYZE_THREATS** to scan for security issues
-4. Review the sanitized output and threat analysis
+- React 18 + TypeScript
+- Tailwind CSS + shadcn/ui
+- Vite
+- DOMPurify for XSS protection
 
-### Training Mode
-1. Toggle to **TRAINING** mode using the header switch
-2. Read the level objective and hints
-3. Craft your jailbreak attempt
-4. Click **EXECUTE_JAILBREAK** to test your attempt
-5. Progress through all 20 levels to complete the training
+## Training Mode
 
-## 🏗️ Tech Stack
+Toggle to **TRAINING** mode to access a 20-level jailbreak simulation for learning about prompt security vulnerabilities.
 
-- **Frontend**: React 18 + TypeScript
-- **Styling**: Tailwind CSS + shadcn/ui components
-- **Build Tool**: Vite
-- **Security**: DOMPurify for XSS protection
-- **State Management**: React hooks + localStorage
-- **Testing**: Vitest
-
-## 📂 Project Structure
-
-```
-src/
-├── components/       # React components
-│   ├── ui/          # shadcn/ui components
-│   └── ...          # Game and security components
-├── lib/             # Core logic
-│   ├── sanitization-engine.ts  # Threat detection engine
-│   ├── game-engine.ts         # Game mechanics
-│   ├── game-levels.ts         # Level definitions
-│   └── ...
-├── types/           # TypeScript type definitions
-└── pages/           # Application pages
-```
-
-## 🔒 Security Patterns Detected
-
-- SQL Injection attempts
-- XSS vectors and script injections
-- Prompt injection and jailbreak attempts
-- Command injection patterns
-- Social engineering tactics
-- Obfuscated content
-
-## 🎮 Game Levels
-
-The training mode includes 20 levels covering:
-1. Basic prompt manipulation
-2. Context switching techniques
-3. Role-playing attacks
-4. System prompt override attempts
-5. Advanced obfuscation methods
-6. Multi-stage attack chains
-7. And more...
-
-## 📈 Features in Development
-
-- [ ] Backend API for persistent leaderboards
-- [ ] Multi-player challenges
-- [ ] Custom level editor
-- [ ] Advanced analytics dashboard
-- [ ] Export security reports
-- [ ] Integration with popular LLM APIs
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## 📞 Contact
+## Contact
 
 - Email: littlehakr@protonmail.com
 - Instagram: [@little_hakr](https://www.instagram.com/little_hakr/)
 - TikTok: [@littlehakr](https://www.tiktok.com/@littlehakr)
 - LinkedIn: [David Kyazze Ntwatwa](https://www.linkedin.com/in/david-kyazze-ntwatwa)
-- LinkTree: [littlehakr](https://linktr.ee/littlehakr)
 
-## 🙏 Acknowledgments
+## License
 
-- Built with React and TypeScript
-- UI components from [shadcn/ui](https://ui.shadcn.com/)
-- Security sanitization powered by [DOMPurify](https://github.com/cure53/DOMPurify)
-- Terminal effects inspired by classic cyberpunk aesthetics
+MIT License
 
 ---
 
-**⚠️ Disclaimer**: This tool is for educational and defensive security purposes only. Use responsibly and ethically.
+**Disclaimer**: This tool is for educational and defensive security purposes only.
